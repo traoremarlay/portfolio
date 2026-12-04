@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
 import Cursor from "@/components/Cursor";
 import "./globals.css";
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://marlay.fr"),
@@ -57,16 +50,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en">
       <head>
-        {/* polices de la maquette v2 : Satoshi (Fontshare), Space Mono et Space Grotesk (Google) */}
+        {/* polices : Satoshi (Fontshare) ; Geist, Space Mono et Space Grotesk (Google). Chargées par lien et non par next/font, dont le téléchargement de Geist cassait le build sur Vercel */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
         <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500&display=swap" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400&family=Space+Mono&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Space+Grotesk:wght@400&family=Space+Mono&display=swap"
         />
       </head>
       <body className="bg-white overflow-x-hidden">
