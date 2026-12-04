@@ -33,7 +33,11 @@ export default function Home() {
               <div className="home-meta">
                 <span className="home-open">
                   Open
-                  <img src="/home/open-dot.svg" alt="" width={12} height={12} />
+                  {/* le point de la maquette (open-dot.svg), en ligne pour pouvoir l'animer */}
+                  <svg className="open-dot" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                    <circle className="open-dot-halo" cx="6" cy="6" r="6" fill="#66FF00" fillOpacity="0.25" />
+                    <circle className="open-dot-core" cx="6" cy="6" r="3" fill="#66FF00" />
+                  </svg>
                 </span>
                 <span className="home-year">2026 - ARCT</span>
               </div>

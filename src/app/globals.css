@@ -309,3 +309,34 @@ body {
   display: block;
   will-change: opacity, transform;
 }
+
+/* « Open » : le point vert clignote doucement, son halo respire avec lui */
+.open-dot {
+  display: block;
+  overflow: visible;
+}
+.open-dot-halo,
+.open-dot-core {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.open-dot-core {
+  animation: open-blink 1.6s ease-in-out infinite;
+}
+.open-dot-halo {
+  animation: open-breathe 1.6s ease-in-out infinite;
+}
+@keyframes open-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes open-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .open-dot-core,
+  .open-dot-halo {
+    animation: none;
+  }
+}
