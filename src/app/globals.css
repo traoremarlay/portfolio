@@ -247,3 +247,18 @@ body {
     font-size: 13px;
   }
 }
+
+/* preloader heat map : un voile blanc, le logo au centre */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  pointer-events: none;
+}
+.preloader canvas {
+  display: block;
+  will-change: opacity, transform;
+}

@@ -6,7 +6,6 @@ import {
   useState,
   useCallback,
   useRef,
-  useEffect,
 } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -63,7 +62,7 @@ const TRANSITION_DURATION = 0.7;
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 type Phase = "idle" | "covering" | "revealing";
-type PreloaderState = "loading" | "transitioning" | "done";
+type PreloaderState = "loading" | "done";
 
 /* ------------------------------------------------------------------ */
 /*  PageTransition                                                     */
@@ -83,26 +82,13 @@ export default function PageTransition({
   /* --- Preloader state --- */
   const [preloader, setPreloader] = useState<PreloaderState>("loading");
 
-  /* Check sessionStorage to skip preloader on repeat visits */
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      if (sessionStorage.getItem("preloader-seen") === "1") {
-        setPreloader("done");
-      }
-    }
-  }, []);
+  /* Le preloader se joue à chaque ouverture du site (nouvel onglet,
+     rechargement), jamais entre deux pages : il vit dans le layout. */
 
-  /* Called when the Preloader logo animation finishes */
+  /* Called when the Preloader finishes. Le preloader heat map s'efface
+     lui-même en fondu sur la page : plus de rideau blanc qui remonte. */
   const onPreloaderComplete = useCallback(() => {
-    setPreloader("transitioning");
-  }, []);
-
-  /* Called when the reveal slide-up finishes after preloader */
-  const onPreloaderRevealComplete = useCallback(() => {
     setPreloader("done");
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("preloader-seen", "1");
-    }
   }, []);
 
   /* --- Page transition callbacks --- */
@@ -126,8 +112,9 @@ export default function PageTransition({
     setPhase("idle");
   }, []);
 
-  /* Hide navbar + content during preloader loading phase */
-  const siteVisible = preloader !== "loading";
+  /* La page est rendue dès le début, sous le voile blanc du preloader,
+     pour être prête (et son logo déjà dessiné) quand le voile s'efface */
+  const siteVisible = true;
 
   return (
     <TransitionContext.Provider value={{ navigateTo }}>
@@ -144,24 +131,6 @@ export default function PageTransition({
       {preloader === "loading" && (
         <Preloader onComplete={onPreloaderComplete} />
       )}
-
-      {/* Preloader → site reveal (white overlay slides up to reveal the site) */}
-      <AnimatePresence>
-        {preloader === "transitioning" && (
-          <motion.div
-            key="preloader-reveal"
-            initial={{ y: "0%" }}
-            animate={{ y: "-100%" }}
-            transition={{
-              duration: TRANSITION_DURATION,
-              ease: EASE,
-            }}
-            onAnimationComplete={onPreloaderRevealComplete}
-            className="fixed inset-0 pointer-events-none"
-            style={{ zIndex: 90, background: "#FFFFFF" }}
-          />
-        )}
-      </AnimatePresence>
 
       {/* ---- Page transition overlay ---- */}
       <AnimatePresence>

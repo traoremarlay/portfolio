@@ -65,6 +65,11 @@ function table(STOPS: Stops) {
   return t;
 }
 let LUT: Uint8ClampedArray | null = null;
+/* la table Neon, partagée avec le preloader */
+export function neonLut() {
+  LUT = LUT ?? table(NEON);
+  return LUT;
+}
 
 export type HeatOptions = {
   /* taille de la forme en px CSS, et marge autour pour le halo */
