@@ -40,13 +40,18 @@ body {
 }
 
 /* ══ Page d'accueil v2 (maquette Figma « Home Page ») ══════════ */
-.home {
+/* les couleurs et polices de la DA v2, pour toutes les pages v2 */
+.home,
+.inner {
   --ink: #252525;
   --grey: #999999;
   --nav: #656665;
+  --line: rgba(0, 0, 0, 0.1);
   --satoshi: "Satoshi", "Geist", ui-sans-serif, system-ui, sans-serif;
   --mono: "Space Mono", ui-monospace, monospace;
   --grotesk: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+.home {
   position: relative;
   min-height: 100svh;
   display: grid;
@@ -176,6 +181,9 @@ body {
   color: inherit;
   text-decoration: none;
   border-radius: 2px;
+}
+.heat-text-label {
+  position: relative;
 }
 .heat-text[data-ready] .heat-text-label {
   color: transparent;
@@ -379,4 +387,192 @@ html.has-cursor * {
 }
 .cursor[data-down] span {
   transform: translate(-50%, -50%) scale(0.85);
+}
+
+/* ══ Pages intérieures v2 : sidebar + contenu (maquette « Work Page ») ══ */
+.inner {
+  display: flex;
+  min-height: 100svh;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--satoshi);
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 359px;
+  height: 100svh;
+  border: 1px solid var(--line);
+  background: #fff;
+  z-index: 10;
+}
+.side-in {
+  position: absolute;
+  inset: 33px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* le logo ramène à l'accueil ; sa zone de chaleur déborde un peu autour */
+.side-logo {
+  display: block;
+  width: max-content;
+  padding: 16px;
+  margin: -16px;
+  border-radius: 4px;
+}
+.side-logo:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -6px;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  padding-left: 8px;
+  font: 400 14px/20px var(--satoshi);
+  letter-spacing: -0.26px;
+  color: var(--grey);
+  text-decoration: none;
+}
+.side-link svg {
+  flex: none;
+}
+/* la page où l'on est : la bande noire */
+.side-here {
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #f9fafb;
+}
+.side-here:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.work {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 53px;
+}
+.work-item {
+  position: relative;
+}
+.work-media {
+  position: relative;
+  aspect-ratio: 1455 / 663;
+  overflow: hidden;
+  background: #f6f6f6;
+}
+/* le contenu du projet (ici le gris) zoome à peine au survol */
+.work-media > * {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f6f6f6;
+  font: 400 14px/1 var(--mono);
+  color: #c4c4c4;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-item:hover .work-media > * {
+  transform: scale(1.025);
+}
+/* le nom du projet apparaît en bas à gauche */
+.work-name {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #fff;
+  font: 500 16px/1.2 var(--satoshi);
+  letter-spacing: -0.64px;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.work-item:hover .work-name {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-media > *,
+  .work-name {
+    transition: opacity 0.2s ease;
+  }
+  .work-item:hover .work-media > * {
+    transform: none;
+  }
+}
+
+/* petits écrans : la sidebar devient une barre en haut */
+@media (max-width: 900px) {
+  .inner {
+    flex-direction: column;
+  }
+  .side {
+    width: 100%;
+    height: auto;
+    border-width: 0 0 1px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .side-in {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+  }
+  .side-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .side-here {
+    width: auto;
+  }
+  .work {
+    gap: 16px;
+    padding: 16px;
+  }
+  /* au doigt, pas de survol : le nom reste visible */
+  .work-name {
+    opacity: 1;
+    transform: none;
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  /* les liens qui ne sont pas la page courante gardent leur icône seule */
+  .side-nav .heat-text-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .side-nav .side-link {
+    padding: 4px;
+  }
+  .side-nav .side-here {
+    padding: 4px 8px;
+  }
 }

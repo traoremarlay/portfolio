@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHeat } from "./heat";
 
 /* Un lien du menu avec l'effet Heat map (voir heat.ts).
@@ -10,9 +10,9 @@ import { useHeat } from "./heat";
    devient transparent et le canvas le redessine par-dessus, au même
    endroit. */
 
-const FONT = { family: "Satoshi", weight: 500 };
+const FAMILY = "Satoshi";
 
-function Heat({ text, size, tracking, color, box }: { text: string; size: number; tracking: number; color: string; box: { w: number; h: number } }) {
+function Heat({ text, size, weight, tracking, color, box }: { text: string; size: number; weight: number; tracking: number; color: string; box: { w: number; h: number } }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const pad = size * 0.9;
   useHeat(ref, {
@@ -28,7 +28,7 @@ function Heat({ text, size, tracking, color, box }: { text: string; size: number
     soft: 30,
     melt: 60,
     draw: (g, kind) => {
-      g.font = `${FONT.weight} ${size}px "${FONT.family}", sans-serif`;
+      g.font = `${weight} ${size}px "${FAMILY}", sans-serif`;
       if ("letterSpacing" in g) (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${tracking}px`;
       g.textBaseline = "alphabetic";
       const m = g.measureText(text);
@@ -61,14 +61,21 @@ export default function HeatText({
   href,
   children,
   size = 17.293,
+  weight = 500,
   tracking = -0.6917,
   color = "#656665",
+  before,
+  className,
 }: {
   href: string;
   children: string;
   size?: number;
+  weight?: number;
   tracking?: number;
   color?: string;
+  /* une icône devant le texte, hors de l'effet */
+  before?: ReactNode;
+  className?: string;
 }) {
   const label = useRef<HTMLSpanElement>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
@@ -80,20 +87,21 @@ export default function HeatText({
       if (el && live) setBox({ w: el.offsetWidth, h: el.offsetHeight });
     };
     document.fonts
-      .load(`${FONT.weight} ${size}px "${FONT.family}"`)
+      .load(`${weight} ${size}px "${FAMILY}"`)
       .catch(() => undefined)
       .then(measure);
     return () => {
       live = false;
     };
-  }, [size]);
+  }, [size, weight]);
 
   return (
-    <Link href={href} className="heat-text" data-heat-zone data-ready={box ? "" : undefined}>
+    <Link href={href} className={className ? `heat-text ${className}` : "heat-text"} data-heat-zone data-ready={box ? "" : undefined}>
+      {before}
       <span ref={label} className="heat-text-label">
         {children}
+        {box && <Heat text={children} size={size} weight={weight} tracking={tracking} color={color} box={box} />}
       </span>
-      {box && <Heat text={children} size={size} tracking={tracking} color={color} box={box} />}
     </Link>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import WorkPageClient from "./WorkPageClient";
+import Sidebar from "@/components/Sidebar";
 
 export const metadata: Metadata = {
   title: "Works",
@@ -20,6 +20,27 @@ export const metadata: Metadata = {
   },
 };
 
+/* Page Work v2 — maquette Figma « Work Page ».
+   Les projets sont des emplacements gris en attendant les nouveaux
+   projets et la page projet. Pour les remplacer : une image (ou une
+   vidéo) dans .work-media, et un lien vers la page du projet. */
+const placeholders = ["Project 01", "Project 02", "Project 03", "Project 04"];
+
 export default function WorkPage() {
-  return <WorkPageClient />;
+  return (
+    <div className="inner">
+      <Sidebar />
+      <main className="work">
+        <h1 className="sr-only">Work</h1>
+        {placeholders.map((name, i) => (
+          <article key={name} className="work-item" data-cursor>
+            <div className="work-media">
+              <span className="work-ph">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <p className="work-name">{name}</p>
+          </article>
+        ))}
+      </main>
+    </div>
+  );
 }
