@@ -69,6 +69,17 @@ body {
   width: 414px;
   height: 412px;
   isolation: isolate;
+  will-change: transform;
+}
+/* reflet de la carte inclinée, découpé à sa forme */
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask: url(/home/card.svg) center / 100% 100% no-repeat;
+  mask: url(/home/card.svg) center / 100% 100% no-repeat;
+  mix-blend-mode: soft-light;
 }
 .home-card-bg {
   position: absolute;
@@ -152,14 +163,25 @@ body {
   letter-spacing: -0.6917px;
   color: var(--nav);
 }
-.home-nav a {
+/* liens du menu : le texte du DOM devient transparent quand le canvas
+   (effet Heat map) le redessine par-dessus */
+.heat-text {
+  position: relative;
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
+  border-radius: 2px;
 }
-.home-nav a:hover,
-.home-nav a:focus-visible {
-  color: var(--ink);
+.heat-text[data-ready] .heat-text-label {
+  color: transparent;
+}
+.heat-text:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.heat-text-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
 }
 
 .home-foot {
@@ -171,9 +193,13 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  font-size: 17.293px;
-  line-height: 1.2;
-  letter-spacing: -0.6917px;
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.56px;
+}
+.home-quote {
+  font-size: 12.5px;
+  letter-spacing: -0.5px;
 }
 .home-mono {
   font-family: var(--mono);
@@ -218,6 +244,6 @@ body {
   .home-foot {
     flex-direction: column;
     align-items: flex-start;
-    font-size: 15px;
+    font-size: 13px;
   }
 }

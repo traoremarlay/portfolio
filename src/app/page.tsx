@@ -1,5 +1,6 @@
-import Link from "next/link";
 import HeatLogo from "@/components/HeatLogo";
+import HeatText from "@/components/HeatText";
+import TiltCard from "@/components/TiltCard";
 
 /* Page d'accueil v2 — maquette Figma « Home Page » (page 2.0) */
 
@@ -10,16 +11,22 @@ const links = [
   { href: "mailto:marlay@studioarct.com", label: "Contact" },
 ];
 
+/* le logo, un peu plus grand que dans la maquette (96 px) ; le nom
+   reste à sa place : l'écart sous le logo se réduit d'autant */
+const LOGO_W = 130;
+const LOGO_H = (LOGO_W * 150.078) / 525.272;
+const NAME_TOP = 71.51; /* position du nom sous le haut du logo, dans la maquette */
+
 export default function Home() {
   return (
     <main className="home">
       <div className="home-stack">
-        <section className="home-card" data-heat-zone>
+        <TiltCard className="home-card">
           {/* fond de la carte : la forme de la maquette (deux cartes reliées par un pont) */}
           <img className="home-card-bg" src="/home/card.svg" alt="" width={414} height={412} />
 
-          <div className="home-id">
-            <HeatLogo width={96.287} />
+          <div className="home-id" style={{ gap: NAME_TOP - LOGO_H }}>
+            <HeatLogo width={LOGO_W} />
             <div className="home-id-text">
               <h1 className="home-name">Marlay Traore</h1>
               <div className="home-meta">
@@ -36,13 +43,13 @@ export default function Home() {
             A brand designer with 7+ years of experience crafting modern,{" "}
             <span className="home-hl">creative</span> brand that help businesses stand out.
           </p>
-        </section>
+        </TiltCard>
 
         <nav className="home-nav" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.label} href={l.href}>
+            <HeatText key={l.label} href={l.href}>
               {l.label}
-            </Link>
+            </HeatText>
           ))}
         </nav>
       </div>
@@ -56,7 +63,7 @@ export default function Home() {
             marlay@studioarct.com
           </a>
         </div>
-        <p className="home-mono">“Dreams come true when you don&apos;t sleep”</p>
+        <p className="home-mono home-quote">“Dreams come true when you don&apos;t sleep”</p>
       </footer>
     </main>
   );
