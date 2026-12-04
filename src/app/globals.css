@@ -340,3 +340,101 @@ body {
     animation: none;
   }
 }
+
+/* ══ Curseur : un rond noir, qui grossit sur ce qui se clique ═══ */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor[data-on] {
+  opacity: 1;
+}
+.cursor span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.15s ease, background 0.2s ease;
+}
+.cursor[data-hover] span {
+  width: 46px;
+  height: 46px;
+}
+.cursor[data-down] span {
+  transform: translate(-50%, -50%) scale(0.85);
+}
+/* Négatif : un rond blanc en « différence » — noir sur le blanc de la
+   page, et ce qu'il survole s'inverse (le texte noir passe en blanc) */
+.cursor[data-variant="negative"] {
+  mix-blend-mode: difference;
+}
+.cursor[data-variant="negative"] span {
+  background: #fff;
+}
+/* Heat : au survol, le rond devient une tache de chaleur — cœur bleu
+   marine, anneaux cyan, jaune, rouge, liseré rose, comme la heat map */
+.cursor[data-variant="heat"][data-hover] {
+  mix-blend-mode: multiply;
+}
+.cursor[data-variant="heat"][data-hover] span {
+  width: 52px;
+  height: 52px;
+  background: radial-gradient(
+    circle,
+    #061250 0%,
+    #0c2c96 14%,
+    #2878f5 28%,
+    #78d7ff 42%,
+    #ffe464 54%,
+    #ff9628 65%,
+    #ff323c 76%,
+    #ff5abe 87%,
+    rgba(255, 150, 225, 0) 100%
+  );
+}
+
+/* sélecteur provisoire, seulement sur la preview */
+.cursor-chooser {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ececec;
+  font: 400 12px/1 "Space Mono", ui-monospace, monospace;
+  color: #999;
+}
+.cursor-chooser button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #ececec;
+  background: #fff;
+  color: #252525;
+  font: inherit;
+}
+.cursor-chooser button[aria-pressed="true"] {
+  background: #252525;
+  border-color: #252525;
+  color: #fff;
+}

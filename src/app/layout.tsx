@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
+import Cursor from "@/components/Cursor";
 import "./globals.css";
 
 const geist = Geist({
@@ -73,6 +74,7 @@ export default function RootLayout({
           <Navbar />
           {children}
         </PageTransition>
+        <Cursor />
       </body>
     </html>
   );
