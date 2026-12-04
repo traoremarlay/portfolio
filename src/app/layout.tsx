@@ -57,6 +57,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geist.variable}>
+      <head>
+        {/* polices de la maquette v2 : Satoshi (Fontshare), Space Mono et Space Grotesk (Google) */}
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500&display=swap" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400&family=Space+Mono&display=swap"
+        />
+      </head>
       <body className="bg-white overflow-x-hidden">
         <PageTransition>
           <Navbar />

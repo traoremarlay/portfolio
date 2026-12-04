@@ -38,3 +38,186 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* ══ Page d'accueil v2 (maquette Figma « Home Page ») ══════════ */
+.home {
+  --ink: #252525;
+  --grey: #999999;
+  --nav: #656665;
+  --satoshi: "Satoshi", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+  --grotesk: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px 16px 120px;
+  background: #fff;
+  font-family: var(--satoshi);
+  font-weight: 500;
+}
+
+.home-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.home-card {
+  position: relative;
+  width: 414px;
+  height: 412px;
+  isolation: isolate;
+}
+.home-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 414px;
+  height: 412px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-id {
+  position: absolute;
+  left: 15px;
+  top: 18px;
+  width: 384px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.home-id-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.home-name {
+  font: 500 22px/1.2 var(--satoshi);
+  letter-spacing: -0.88px;
+  color: var(--ink);
+}
+.home-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.64px;
+  color: var(--grey);
+}
+.home-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-weight: 400;
+}
+.home-year {
+  font-family: var(--grotesk);
+  font-weight: 400;
+}
+
+.home-bio {
+  position: absolute;
+  left: 15px;
+  top: 322px;
+  width: 384px;
+  font: 500 22px/1.2 var(--satoshi);
+  letter-spacing: -0.88px;
+  color: var(--ink);
+}
+/* « creative » : en blanc sur un rectangle sombre légèrement penché */
+.home-hl {
+  position: relative;
+  color: #fff;
+  white-space: nowrap;
+}
+.home-hl::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+  background: var(--ink);
+  border-radius: 1px;
+  transform: rotate(-2.86deg);
+  z-index: -1;
+}
+
+.home-nav {
+  display: flex;
+  gap: 30.742px;
+  font-size: 17.293px;
+  line-height: 1.2;
+  letter-spacing: -0.6917px;
+  color: var(--nav);
+}
+.home-nav a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.home-nav a:hover,
+.home-nav a:focus-visible {
+  color: var(--ink);
+}
+
+.home-foot {
+  position: absolute;
+  left: 24px;
+  right: 23px;
+  bottom: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 17.293px;
+  line-height: 1.2;
+  letter-spacing: -0.6917px;
+}
+.home-mono {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--grey);
+}
+.home-sans {
+  font-family: var(--satoshi);
+  font-weight: 500;
+}
+.home-mail {
+  color: var(--nav);
+  text-decoration: none;
+}
+.home-mail:hover {
+  color: var(--ink);
+}
+
+/* le logo : la place du SVG, le canvas déborde autour pour le halo */
+.heat-logo {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.heat-logo canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* petits écrans : la carte garde ses proportions et rétrécit d'un bloc */
+@media (max-width: 460px) {
+  .home-stack { zoom: 0.9; }
+}
+@media (max-width: 410px) {
+  .home-stack { zoom: 0.82; }
+}
+@media (max-width: 370px) {
+  .home-stack { zoom: 0.76; }
+}
+@media (max-width: 640px) {
+  .home-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 15px;
+  }
+}

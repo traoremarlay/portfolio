@@ -16,6 +16,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  /* la page d'accueil v2 a sa propre navigation, dans la carte */
+  if (pathname === "/") return null;
+
   return (
     <>
       <motion.nav
