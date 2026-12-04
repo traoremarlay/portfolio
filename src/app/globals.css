@@ -182,10 +182,17 @@ body {
   text-decoration: none;
   border-radius: 2px;
 }
-.heat-text-label {
+.heat-text-box {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
-.heat-text[data-ready] .heat-text-label {
+.heat-icon {
+  flex: none;
+}
+/* le canvas redessine le texte et l'icône : on cache les originaux */
+.heat-text[data-ready] .heat-text-box {
   color: transparent;
 }
 .heat-text:focus-visible {
@@ -410,17 +417,21 @@ html.has-cursor * {
 }
 .side-in {
   position: absolute;
-  inset: 33px 32px;
+  /* 10 px plus à gauche que la maquette (22 au lieu de 32) ; la
+     largeur de la sidebar ne change pas */
+  inset: 33px 32px 33px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 /* le logo ramène à l'accueil ; sa zone de chaleur déborde un peu autour */
+/* le logo est aligné sur le bord gauche des icônes du menu (8 px
+   dans la bande), pour que logo et menu partent du même trait */
 .side-logo {
   display: block;
   width: max-content;
   padding: 16px;
-  margin: -16px;
+  margin: -16px -16px -16px -8px;
   border-radius: 4px;
 }
 .side-logo:focus-visible {
@@ -445,6 +456,18 @@ html.has-cursor * {
 }
 .side-link svg {
   flex: none;
+}
+/* défilement sans fin des projets : jamais de rebond en haut ou en bas */
+html.no-overscroll,
+html.no-overscroll body {
+  overscroll-behavior-y: none;
+}
+/* même écart entre deux copies qu'entre deux projets : le raccord ne se voit pas */
+.loop,
+.loop-set {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
 }
 /* la page où l'on est : la bande noire */
 .side-here {
@@ -552,6 +575,13 @@ html.has-cursor * {
     gap: 16px;
     padding: 16px;
   }
+  .loop,
+  .loop-set {
+    gap: 16px;
+  }
+  .side-logo {
+    margin: -16px;
+  }
   /* au doigt, pas de survol : le nom reste visible */
   .work-name {
     opacity: 1;
@@ -561,6 +591,12 @@ html.has-cursor * {
 }
 @media (max-width: 600px) {
   /* les liens qui ne sont pas la page courante gardent leur icône seule */
+  .side-nav .heat-text-canvas {
+    display: none;
+  }
+  .side-nav .heat-text[data-ready] .heat-text-box {
+    color: var(--grey);
+  }
   .side-nav .heat-text-label {
     position: absolute;
     width: 1px;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Sidebar from "@/components/Sidebar";
+import InfiniteScroll from "@/components/InfiniteScroll";
 
 export const metadata: Metadata = {
   title: "Works",
@@ -32,14 +33,17 @@ export default function WorkPage() {
       <Sidebar />
       <main className="work">
         <h1 className="sr-only">Work</h1>
-        {placeholders.map((name, i) => (
-          <article key={name} className="work-item" data-cursor>
-            <div className="work-media">
-              <span className="work-ph">{String(i + 1).padStart(2, "0")}</span>
-            </div>
-            <p className="work-name">{name}</p>
-          </article>
-        ))}
+        {/* sans fin : après le dernier projet, on retombe sur le premier */}
+        <InfiniteScroll>
+          {placeholders.map((name, i) => (
+            <article key={name} className="work-item" data-cursor>
+              <div className="work-media">
+                <span className="work-ph">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="work-name">{name}</p>
+            </article>
+          ))}
+        </InfiniteScroll>
       </main>
     </div>
   );
