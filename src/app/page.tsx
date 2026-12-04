@@ -1,6 +1,7 @@
 import HeatLogo from "@/components/HeatLogo";
 import HeatText from "@/components/HeatText";
 import TiltCard from "@/components/TiltCard";
+import CopyEmail from "@/components/CopyEmail";
 
 /* Page d'accueil v2 — maquette Figma « Home Page » (page 2.0) */
 
@@ -59,9 +60,7 @@ export default function Home() {
           <p className="home-mono">
             2026 <span className="home-sans">©</span> Studio ARCT
           </p>
-          <a className="home-mail" href="mailto:marlay@studioarct.com">
-            marlay@studioarct.com
-          </a>
+          <CopyEmail email="marlay@studioarct.com" />
         </div>
         <p className="home-mono home-quote">“Dreams come true when you don&apos;t sleep”</p>
       </footer>

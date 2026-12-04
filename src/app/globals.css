@@ -216,12 +216,53 @@ body {
   font-family: var(--satoshi);
   font-weight: 500;
 }
-.home-mail {
+/* l'adresse du footer : un clic la copie */
+.copy-mail {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 1em/1.25 var(--satoshi);
+  letter-spacing: inherit;
   color: var(--nav);
-  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
 }
-.home-mail:hover {
+.copy-mail:hover,
+.copy-mail:focus-visible {
   color: var(--ink);
+}
+.copy-mail:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.copy-mail-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.86em;
+  color: var(--grey);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.copy-mail:hover .copy-mail-hint,
+.copy-mail:focus-visible .copy-mail-hint,
+.copy-mail[data-copied] .copy-mail-hint {
+  opacity: 1;
+  transform: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* le logo : la place du SVG, le canvas déborde autour pour le halo */
