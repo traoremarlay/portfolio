@@ -1,34 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-/* Le curseur du site : un rond noir de 10 px qui suit la souris avec
-   un léger retard. Sur ce qui se clique (liens, boutons, [data-cursor]),
-   il grossit et devient soit un négatif de ce qu'il survole, soit une
-   tache de chaleur aux couleurs de la heat map.
+/* Le curseur du site : un rond de 14 px qui suit la souris avec un
+   léger retard, en négatif — noir sur le blanc de la page, et ce
+   qu'il survole s'inverse (le texte noir passe en blanc). Sur ce qui
+   se clique (liens, boutons, [data-cursor]), il grossit à peine.
 
    Seulement avec une souris (pointer: fine) : au doigt, rien ne change.
    Le curseur natif n'est caché qu'une fois ce composant monté. */
 
-type Variant = "negative" | "heat";
-const KEY = "cursor-variant";
 const INTERACTIVE = "a, button, [role=button], [data-cursor], label, summary, select";
 
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
-  const [variant, setVariant] = useState<Variant>("negative");
-  /* sélecteur provisoire pour comparer les deux variantes, jamais en prod */
-  const [chooser, setChooser] = useState(false);
-
-  useEffect(() => {
-    const host = location.hostname;
-    setChooser(!/(^|\.)marlaytraore\.com$/.test(host));
-    try {
-      const v = localStorage.getItem(KEY);
-      if (v === "heat" || v === "negative") setVariant(v);
-    } catch { /* stockage indisponible : la variante par défaut */ }
-  }, []);
-
   useEffect(() => {
     const el = dot.current;
     if (!el || !matchMedia("(pointer: fine)").matches) return;
@@ -70,23 +55,9 @@ export default function Cursor() {
     };
   }, []);
 
-  const pick = (v: Variant) => {
-    setVariant(v);
-    try { localStorage.setItem(KEY, v); } catch { /* rien */ }
-  };
-
   return (
-    <>
-      <div ref={dot} className="cursor" data-variant={variant} aria-hidden="true">
-        <span />
-      </div>
-      {chooser && (
-        <div className="cursor-chooser" role="group" aria-label="Variante du curseur (preview uniquement)">
-          <span>Curseur</span>
-          <button type="button" aria-pressed={variant === "negative"} onClick={() => pick("negative")}>Négatif</button>
-          <button type="button" aria-pressed={variant === "heat"} onClick={() => pick("heat")}>Heat</button>
-        </div>
-      )}
-    </>
+    <div ref={dot} className="cursor" aria-hidden="true">
+      <span />
+    </div>
   );
 }
