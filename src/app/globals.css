@@ -1375,6 +1375,23 @@ html:has(.about) body {
 .ab-pill[data-ready] > span {
   color: transparent;
 }
+/* le nom : un canvas couvre « Marlay » et « Traore » (voir HeatName) */
+.ab-name-heat {
+  position: relative;
+}
+.ab-name-zone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+}
+.about[data-name-heat] .ab-marlay,
+.about[data-name-heat] .ab-traore {
+  visibility: hidden;
+}
+.ab-name-heat .heat-text-canvas {
+  z-index: 1;
+}
 .ab-git-title {
   margin: 0;
   line-height: 0;

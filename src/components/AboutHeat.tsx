@@ -165,3 +165,115 @@ export function HeatTitle({ label }: { label: string }) {
     </h2>
   );
 }
+
+/* ── « Marlay » + « Traore » : un seul bloc qui chauffe ──
+   Les deux mots sont dans deux cases de la grille, de part et d'autre
+   du filet. Un seul canvas, posé sur « Marlay », couvre aussi
+   « Traore » (sa position est mesurée sur la page) : la chaleur passe
+   d'un mot à l'autre quand la main traverse le filet. Seulement avec
+   une souris, sur grand écran ; sinon les deux SVG restent seuls. */
+
+const NAME_W = 307;
+const NAME_H = 113;
+
+function NameCanvas({ box, marlay, traore }: { box: { tx: number; ty: number; h: number; w: number }; marlay: Path2D[]; traore: Path2D[] }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const pad = 40;
+  useHeat(ref, {
+    width: box.w,
+    height: box.h,
+    pad,
+    u: 0.8,
+    fieldU: 0.57,
+    color: INK,
+    soft: 30,
+    melt: 60,
+    zone: () => ref.current?.parentElement?.querySelector<HTMLElement>(".ab-name-zone") ?? null,
+    draw: (g) => {
+      for (const p of marlay) g.fill(p);
+      g.save();
+      g.translate(box.tx, box.ty);
+      for (const p of traore) g.fill(p);
+      g.restore();
+    },
+  });
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className="heat-text-canvas"
+      style={{ left: -pad, top: -pad, width: box.w + pad * 2, height: box.h + pad * 2 }}
+    />
+  );
+}
+
+const pathsOf = (src: string) =>
+  fetch(src)
+    .then((r) => r.text())
+    .then((svg) => [...svg.matchAll(/\sd="([^"]+)"/g)].map((m) => new Path2D(m[1])));
+
+export function HeatName() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [paths, setPaths] = useState<[Path2D[], Path2D[]] | null>(null);
+  const [box, setBox] = useState<{ tx: number; ty: number; h: number; w: number } | null>(null);
+
+  useEffect(() => {
+    const mq = matchMedia("(min-width: 901px) and (hover: hover)");
+    let live = true;
+    let ro: ResizeObserver | null = null;
+
+    const measure = () => {
+      const m = wrap.current?.querySelector(".ab-marlay");
+      const t = document.querySelector(".ab-traore");
+      if (!m || !t || !live) return;
+      const mb = m.getBoundingClientRect(), tb = t.getBoundingClientRect();
+      const tx = Math.round(tb.left - mb.left), ty = Math.round(tb.top - mb.top);
+      setBox({ tx, ty, w: Math.max(NAME_W, tx + tb.width), h: Math.round(ty + tb.height) });
+    };
+    const start = () => {
+      if (!mq.matches) {
+        setBox(null);
+        return;
+      }
+      Promise.all([pathsOf("/about/marlay.svg"), pathsOf("/about/traore.svg")])
+        .then(([a, b]) => {
+          if (!live || !a.length || !b.length) return;
+          setPaths([a, b]);
+          /* « Traore » arrive avec un petit décalage (animation d'entrée) :
+             on mesure une fois qu'il est posé, puis à chaque changement de taille */
+          setTimeout(measure, 1200);
+          ro = new ResizeObserver(measure);
+          ro.observe(document.querySelector(".about") ?? document.body);
+        })
+        .catch(() => undefined);
+    };
+    start();
+    mq.addEventListener("change", start);
+    return () => {
+      live = false;
+      ro?.disconnect();
+      mq.removeEventListener("change", start);
+    };
+  }, []);
+
+  const ready = Boolean(paths && box);
+  useEffect(() => {
+    const about = document.querySelector(".about");
+    if (!about) return;
+    if (ready) about.setAttribute("data-name-heat", "");
+    else about.removeAttribute("data-name-heat");
+  }, [ready]);
+
+  return (
+    <div ref={wrap} className="ab-name-heat">
+      <img className="ab-marlay" src="/about/marlay.svg" alt="" width={NAME_W} height={NAME_H} />
+      {ready && (
+        <>
+          {/* la zone de survol couvre les deux mots, filet compris */}
+          <div className="ab-name-zone" aria-hidden="true" style={{ height: box!.h, width: box!.w }} />
+          <NameCanvas key={`${box!.tx},${box!.ty}`} box={box!} marlay={paths![0]} traore={paths![1]} />
+        </>
+      )}
+    </div>
+  );
+}

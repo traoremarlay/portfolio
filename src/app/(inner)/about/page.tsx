@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PhotoHeat from "@/components/PhotoHeat";
 import CopyEmail from "@/components/CopyEmail";
-import { HeatTag, HeatTitle } from "@/components/AboutHeat";
+import { HeatName, HeatTag, HeatTitle } from "@/components/AboutHeat";
 
 const DESCRIPTION =
   "A creative designer with 7+ years of experience crafting modern brands that help businesses stand out.";
@@ -123,7 +123,7 @@ export default function AboutPage() {
             </div>
             <h1>
               <span className="sr-only">Marlay Traore</span>
-              <img className="ab-marlay" src="/about/marlay.svg" alt="" width={307} height={113} />
+              <HeatName />
             </h1>
           </div>
         </div>
