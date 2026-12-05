@@ -12,13 +12,24 @@ import { useEffect, useRef, type ReactNode } from "react";
    « Une liste » = la distance entre le début de la 1re copie et le
    début de la 2e, écart compris : c'est elle qu'on ajoute ou retire. */
 
-export default function InfiniteScroll({ children, className }: { children: ReactNode; className?: string }) {
+export default function InfiniteScroll({
+  children,
+  className,
+  /* sur petit écran, une seule liste qui défile normalement (ex. page
+     projet, dont les infos sont en haut de la page) */
+  desktopOnly = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  desktopOnly?: boolean;
+}) {
   const second = useRef<HTMLDivElement>(null);
   const third = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const a = second.current, b = third.current;
     if (!a || !b) return;
+    if (desktopOnly && !matchMedia("(min-width: 901px)").matches) return;
     const root = document.documentElement;
     root.classList.add("no-overscroll");
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -51,10 +62,10 @@ export default function InfiniteScroll({ children, className }: { children: Reac
       root.classList.remove("no-overscroll");
       if ("scrollRestoration" in history) history.scrollRestoration = "auto";
     };
-  }, []);
+  }, [desktopOnly]);
 
   return (
-    <div className={className ? `loop ${className}` : "loop"}>
+    <div className={["loop", desktopOnly && "loop-desktop", className].filter(Boolean).join(" ")}>
       {/* les copies 1 et 3 servent au raccord : cachées aux lecteurs d'écran */}
       <div className="loop-set" aria-hidden="true" inert>
         {children}

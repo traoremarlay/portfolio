@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Sidebar from "@/components/Sidebar";
+import Link from "next/link";
 import InfiniteScroll from "@/components/InfiniteScroll";
+import { workProjects } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Works",
@@ -21,30 +22,24 @@ export const metadata: Metadata = {
   },
 };
 
-/* Page Work v2 — maquette Figma « Work Page ».
-   Les projets sont des emplacements gris en attendant les nouveaux
-   projets et la page projet. Pour les remplacer : une image (ou une
-   vidéo) dans .work-media, et un lien vers la page du projet. */
-const placeholders = ["Project 01", "Project 02", "Project 03", "Project 04"];
-
+/* Page Work v2 — maquette Figma « Work Page ». La sidebar vit dans
+   work/layout.tsx. Les projets viennent de lib/work.ts (pour l'instant
+   des emplacements gris) ; chacun mène à sa page projet. */
 export default function WorkPage() {
   return (
-    <div className="inner">
-      <Sidebar />
-      <main className="work">
-        <h1 className="sr-only">Work</h1>
-        {/* sans fin : après le dernier projet, on retombe sur le premier */}
-        <InfiniteScroll>
-          {placeholders.map((name, i) => (
-            <article key={name} className="work-item" data-cursor>
-              <div className="work-media">
-                <span className="work-ph">{String(i + 1).padStart(2, "0")}</span>
-              </div>
-              <p className="work-name">{name}</p>
-            </article>
-          ))}
-        </InfiniteScroll>
-      </main>
-    </div>
+    <main className="work enter">
+      <h1 className="sr-only">Work</h1>
+      {/* sans fin : après le dernier projet, on retombe sur le premier */}
+      <InfiniteScroll>
+        {workProjects.map((p, i) => (
+          <Link key={p.slug} href={`/work/${p.slug}`} className="work-item">
+            <div className="work-media">
+              <span className="work-ph">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <p className="work-name">{p.title}</p>
+          </Link>
+        ))}
+      </InfiniteScroll>
+    </main>
   );
 }

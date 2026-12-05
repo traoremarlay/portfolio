@@ -410,11 +410,17 @@ html.has-cursor * {
   top: 0;
   flex: none;
   width: 359px;
+  overflow: hidden;
+  /* Work ⇄ projet : la sidebar s'élargit / se resserre en douceur */
+  transition: width 0.75s cubic-bezier(0.76, 0, 0.24, 1);
   height: 100svh;
   /* un seul trait, à droite, entre la sidebar et les projets */
   border-right: 1px solid var(--line);
   background: #fff;
   z-index: 10;
+}
+.side[data-mode="project"] {
+  width: 567px;
 }
 .side-in {
   position: absolute;
@@ -438,6 +444,18 @@ html.has-cursor * {
 .side-logo:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: -6px;
+}
+.side[data-mode="project"] .side-in {
+  right: 22px;
+}
+/* le haut (logo, infos du projet) prend la hauteur ; le menu ou les
+   crédits se posent en bas */
+.side-top {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .side-nav {
   display: flex;
@@ -613,4 +631,170 @@ html.no-overscroll body {
   .side-nav .side-here {
     padding: 4px 8px;
   }
+}
+
+/* ══ Page projet (maquette « Project Page ») ══ */
+/* largeur fixe : le texte ne se recompose pas pendant que la sidebar s'élargit */
+.side-proj {
+  width: 522px;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.side-back {
+  display: flex;
+  width: max-content;
+  font: 400 14px/20px var(--satoshi);
+  letter-spacing: -0.26px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.side-about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font: 400 16px/20px var(--satoshi);
+  letter-spacing: -0.26px;
+  color: var(--ink);
+}
+.side-about h2 {
+  font: 700 16px/20px var(--satoshi);
+  letter-spacing: -0.26px;
+}
+.side-facts {
+  width: 522px;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font: 400 16px/20px var(--satoshi);
+  letter-spacing: -0.26px;
+  color: var(--ink);
+}
+.side-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.side-facts dt {
+  font-weight: 700;
+}
+.side-facts a {
+  color: inherit;
+  text-decoration: none;
+}
+.side-facts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* l'arrivée : chaque bloc sort du flou en remontant, l'un après l'autre */
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.28s + var(--i, 0) * 0.08s);
+}
+.rise-group > * {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-group > :nth-child(1) { animation-delay: 0.25s; }
+.rise-group > :nth-child(2) { animation-delay: 0.31s; }
+.rise-group > :nth-child(3) { animation-delay: 0.37s; }
+.rise-group > :nth-child(4) { animation-delay: 0.43s; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+/* le contenu de droite arrive en fondu flou, pendant que la sidebar bouge */
+.enter {
+  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.proj {
+  flex: 1;
+  min-width: 0;
+  padding: 53px;
+}
+.proj-media {
+  position: relative;
+  aspect-ratio: 1241 / 663;
+  display: grid;
+  place-items: center;
+  background: #f6f6f6;
+  font: 400 14px/1 var(--mono);
+  color: #c4c4c4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+  .rise,
+  .rise-group > *,
+  .enter {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .side[data-mode="project"] {
+    position: static;
+    width: 100%;
+  }
+  .side[data-mode="project"] .side-in {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 24px;
+  }
+  .side-proj,
+  .side-facts {
+    width: auto;
+  }
+  .side-proj {
+    margin-top: 24px;
+    gap: 32px;
+  }
+  .side-top {
+    flex: none;
+  }
+  .side[data-mode="project"] .side-top {
+    align-items: stretch;
+  }
+  .side[data-mode="project"] .side-facts {
+    margin-top: 32px;
+  }
+  .proj {
+    padding: 16px;
+  }
+  /* une seule liste sur mobile : les infos du projet restent en haut */
+  .loop-desktop > [aria-hidden] {
+    display: none;
+  }
+  .loop-desktop {
+    gap: 16px;
+  }
+}
+.work-item {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }

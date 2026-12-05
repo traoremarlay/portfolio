@@ -4,8 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import HeatLogo from "./HeatLogo";
 import HeatText, { IconSvg, type Icon } from "./HeatText";
+import { findWork, type WorkProject } from "@/lib/work";
 
-/* La sidebar des pages intérieures (maquette Figma « Work Page »).
+/* La sidebar des pages intérieures (maquettes Figma « Work Page » et
+   « Project Page »). Elle vit dans work/layout.tsx : sur une page
+   projet, elle s'élargit et montre les infos du projet ; sinon, le menu.
    Collée à gauche sur toute la hauteur de l'écran : le logo avec
    l'effet Heat map en haut (il ramène à l'accueil), le menu en bas.
    La page où l'on est porte la bande noire ; les autres liens ont
@@ -45,15 +48,63 @@ const links = [
   { href: "https://calendly.com/studioarct", label: "Contact", icon: icons.contact, match: "/contact" },
 ];
 
+const back: Icon = [
+  { d: "M14 8H2H2.33333", stroke: true, square: true },
+  { d: "M6.66667 12.6668L2 8.00016L6.66667 3.3335", stroke: true, square: true },
+];
+
+/* La sidebar en mode projet (maquette « Project Page ») : elle s'est
+   élargie, et chaque bloc arrive du flou, l'un après l'autre (--i). */
+function ProjectSide({ p }: { p: WorkProject }) {
+  return (
+    <>
+      <div className="side-proj">
+        <div className="rise" style={{ "--i": 0 } as React.CSSProperties}>
+          <HeatText href="/work" className="side-back" icon={back} size={14} weight={400} tracking={-0.26} color="#252525">
+            Back to Work
+          </HeatText>
+        </div>
+        <div className="side-about">
+          <h2 className="rise" style={{ "--i": 1 } as React.CSSProperties}>{p.title}</h2>
+          <div className="rise" style={{ "--i": 2 } as React.CSSProperties}>
+            {p.summary.map((t, i) => <p key={i}>{t}</p>)}
+          </div>
+        </div>
+      </div>
+      <dl className="side-facts">
+        <div className="rise" style={{ "--i": 3 } as React.CSSProperties}>
+          <dt>Credits</dt>
+          <dd>{p.credits}</dd>
+        </div>
+        {p.link && (
+          <div className="rise" style={{ "--i": 4 } as React.CSSProperties}>
+            <dt>Links</dt>
+            <dd>
+              <a href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label}</a>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </>
+  );
+}
+
 export default function Sidebar() {
   const pathname = usePathname();
+  /* /work/<slug> : la page d'un projet */
+  const slug = pathname.match(/^\/work\/([^/]+)/)?.[1];
+  const project = slug ? findWork(slug) : undefined;
   return (
-    <aside className="side">
+    <aside className="side" data-mode={project ? "project" : "nav"}>
       <div className="side-in">
-        <Link href="/" className="side-logo" aria-label="Marlay Traore, home" data-heat-zone>
-          <HeatLogo width={96.287} />
-        </Link>
-        <nav className="side-nav" aria-label="Main">
+        <div className="side-top">
+          <Link href="/" className="side-logo" aria-label="Marlay Traore, home" data-heat-zone>
+            <HeatLogo width={96.287} />
+          </Link>
+          {project && <ProjectSide key={project.slug} p={project} />}
+        </div>
+        {!project && (
+        <nav className="side-nav rise-group" aria-label="Main">
           {links.map((l) => {
             const here = pathname.startsWith(l.match ?? l.href);
             return here ? (
@@ -77,6 +128,7 @@ export default function Sidebar() {
             );
           })}
         </nav>
+        )}
       </div>
     </aside>
   );

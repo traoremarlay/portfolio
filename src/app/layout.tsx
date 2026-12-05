@@ -53,7 +53,7 @@ export default function RootLayout({
       <head>
         {/* polices : Satoshi (Fontshare) ; Geist, Space Mono et Space Grotesk (Google). Chargées par lien et non par next/font, dont le téléchargement de Geist cassait le build sur Vercel */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500&display=swap" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link

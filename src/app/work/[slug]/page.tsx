@@ -1,50 +1,42 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/projects";
-import ProjectPageClient from "./ProjectPageClient";
+import { findWork, workProjects } from "@/lib/work";
+import InfiniteScroll from "@/components/InfiniteScroll";
+
+/* Page projet v2 — maquette Figma « Project Page ».
+   La sidebar (infos du projet) vit dans work/layout.tsx, pour pouvoir
+   s'élargir en douceur quand on arrive depuis Work ; ici, seulement
+   les visuels de droite, en défilement sans fin. */
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return workProjects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) return {};
-
-  const url = `https://marlay.fr/work/${project.slug}`;
-
+  const p = findWork(slug);
+  if (!p) return {};
   return {
-    title: project.title,
-    description: project.projectDescription,
-    openGraph: {
-      title: `${project.title} — Marlay`,
-      description: project.projectDescription,
-      url,
-      type: "article",
-      images: [{ url: project.coverImage }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.title} — Marlay`,
-      description: project.projectDescription,
-      images: [project.coverImage],
-    },
+    title: p.title,
+    description: p.summary[0],
+    openGraph: { title: `${p.title} — Marlay`, description: p.summary[0], url: `https://marlay.fr/work/${p.slug}`, type: "article" },
   };
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
-
-  return <ProjectPageClient project={project} />;
+  const p = findWork(slug);
+  if (!p) notFound();
+  return (
+    <main className="proj enter">
+      <h1 className="sr-only">{p.title}</h1>
+      <InfiniteScroll desktopOnly>
+        {Array.from({ length: p.media }, (_, i) => (
+          <div key={i} className="proj-media">
+            <span>{String(i + 1).padStart(2, "0")}</span>
+          </div>
+        ))}
+      </InfiniteScroll>
+    </main>
+  );
 }
