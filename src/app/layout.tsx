@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
-import Cursor from "@/components/Cursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -67,7 +66,7 @@ export default function RootLayout({
           <Navbar />
           {children}
         </PageTransition>
-        <Cursor />
+        {/* curseur personnalisé (components/Cursor.tsx) mis de côté : curseur normal pour l'instant */}
       </body>
     </html>
   );
