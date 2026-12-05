@@ -26,6 +26,15 @@ export default function InfiniteScroll({
   const second = useRef<HTMLDivElement>(null);
   const third = useRef<HTMLDivElement>(null);
 
+  /* Les copies restent cliquables (le défilement sans fin y emmène
+     souvent : sans ça, les derniers projets ne s'ouvraient plus), mais
+     on les retire de la navigation au clavier et des lecteurs d'écran. */
+  useEffect(() => {
+    second.current?.parentElement
+      ?.querySelectorAll<HTMLElement>("[data-clone] a, [data-clone] button")
+      .forEach((el) => (el.tabIndex = -1));
+  });
+
   useEffect(() => {
     const a = second.current, b = third.current;
     if (!a || !b) return;
@@ -67,13 +76,13 @@ export default function InfiniteScroll({
   return (
     <div className={["loop", desktopOnly && "loop-desktop", className].filter(Boolean).join(" ")}>
       {/* les copies 1 et 3 servent au raccord : cachées aux lecteurs d'écran */}
-      <div className="loop-set" aria-hidden="true" inert>
+      <div className="loop-set" aria-hidden="true" data-clone="">
         {children}
       </div>
       <div className="loop-set" ref={second}>
         {children}
       </div>
-      <div className="loop-set" ref={third} aria-hidden="true" inert>
+      <div className="loop-set" ref={third} aria-hidden="true" data-clone="">
         {children}
       </div>
     </div>
