@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { projects, type Project } from "@/lib/projects";
-import { TransitionLink } from "@/components/PageTransition";
 import BioSection from "@/components/BioSection";
 
 /* ─── Live Clock ─── */
@@ -90,37 +88,6 @@ function Sep() {
   return <div style={{ flexGrow: 1, height: 1, background: "#000" }} />;
 }
 
-/* ─── Recent card ─── */
-function RecentCard({ project }: { project: Project }) {
-  return (
-    <TransitionLink
-      href={`/work/${project.slug}`}
-      className="block relative overflow-hidden rounded-xl group"
-      style={{ aspectRatio: "4 / 3", display: "block" }}
-    >
-      <Image
-        src={project.coverImage}
-        alt={project.title}
-        fill
-        sizes="(max-width: 768px) 100vw, 33vw"
-        className="object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.02]"
-      />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 60%)" }}
-      />
-      <div className="absolute bottom-0 left-0 right-0" style={{ padding: 16 }}>
-        <p style={{ fontSize: 13, fontWeight: 600, textTransform: "uppercase", color: "#fff", lineHeight: 1.2 }}>
-          *{project.title}
-        </p>
-        <p className="truncate" style={{ fontSize: 11, fontWeight: 400, color: "rgba(255,255,255,0.7)", lineHeight: 1.3, marginTop: 2 }}>
-          {project.description}
-        </p>
-      </div>
-    </TransitionLink>
-  );
-}
-
 /* ─── Fade-in section wrapper ─── */
 function FadeSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -151,10 +118,6 @@ function FadeSection({ children, delay = 0 }: { children: React.ReactNode; delay
 
 /* ════════════════════════════════════════════════════════════════ */
 export default function AboutPageClient() {
-  const recentProjects = useMemo(() => {
-    return projects.sort(() => Math.random() - 0.5).slice(0, 3);
-  }, []);
-
   const EXPERIENCES = [
     {
       company: "Studio ARCT",
@@ -536,53 +499,8 @@ export default function AboutPageClient() {
 
         </div>{/* ── end main padded container ── */}
 
-        {/* ════════ SECTION 4 — RECENT WORK ════════ */}
-        <FadeSection delay={0.05}>
-          <section className="about-recent">
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 30 }}>
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                <h2 style={{
-                  fontSize: "clamp(36px, 6vw, 80px)",
-                  fontWeight: 600,
-                  letterSpacing: "-0.04em",
-                  color: "#191D23",
-                  lineHeight: 0.85,
-                }}>
-                  RECENT WORK
-                </h2>
-                <span style={{ fontSize: 16, fontWeight: 400, color: "#191D23", whiteSpace: "nowrap", paddingTop: "0.1em" }}>
-                  ©21 — 26
-                </span>
-              </div>
-
-              <TransitionLink
-                href="/work"
-                className="transition-all duration-200 hover:-translate-y-px flex-shrink-0"
-                style={{
-                  backgroundColor: "#191D23",
-                  color: "#FFFFFF",
-                  fontSize: 13,
-                  fontWeight: 500,
-                  padding: "8px 18px",
-                  borderRadius: 4,
-                  textDecoration: "none",
-                  alignSelf: "flex-start",
-                  display: "inline-block",
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px rgba(25,29,35,0.18)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
-              >
-                View all works
-              </TransitionLink>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {recentProjects.map((p) => (
-                <RecentCard key={p.id} project={p} />
-              ))}
-            </div>
-          </section>
-        </FadeSection>
+        {/* (section « Recent work » retirée : les anciens projets et leurs
+            images ne font plus partie du site ; About sera refaite en v2) */}
 
         {/* BioSection */}
         <div className="about-bio">
