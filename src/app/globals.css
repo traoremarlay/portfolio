@@ -1102,7 +1102,8 @@ html:has(.about) body {
   font-family: var(--grotesk);
 }
 .ab-name-bottom {
-  flex: 1;
+  height: 326px;
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
@@ -1117,6 +1118,8 @@ html:has(.about) body {
 .ab-intro,
 .ab-info {
   border-left: 1px solid var(--line);
+}
+.ab-intro {
   border-bottom: 1px solid var(--line);
 }
 .ab-intro {
@@ -1155,7 +1158,18 @@ html:has(.about) body {
 .ab-stats li {
   display: contents;
 }
+/* sur un écran plus étroit, les chiffres se resserrent pour rester sur une ligne */
 @media (max-width: 1600px) {
+  .ab-stats {
+    gap: 10px;
+    font-size: 12.5px;
+    letter-spacing: -0.3px;
+  }
+  .ab-stat-line {
+    min-width: 8px;
+  }
+}
+@media (max-width: 1180px) {
   .ab-stats {
     flex-wrap: wrap;
     row-gap: 4px;
@@ -1391,7 +1405,13 @@ html:has(.about) body {
   grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
-  padding: 199px 94px 27px;
+  /* les bords de « Get in touch », des boutons et du footer tombent
+     sur ceux de l'expérience au-dessus : la colonne de droite fait
+     945/1561 de la largeur, son texte 758 px au centre */
+  --ab-edge: max(40px, (60.538% - 758px) / 2);
+  padding: 199px var(--ab-edge) 27px;
+  border-top: 1px solid var(--line);
+  margin-top: -1px;
 }
 .ab-contact h2 {
   margin: 0;
@@ -1404,20 +1424,21 @@ html:has(.about) body {
   height: auto;
 }
 .ab-ctas {
-  margin-top: 75px;
+  margin-top: 64px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 10px;
 }
 .ab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6.4px 12.8px;
-  border-radius: 6.4px;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 5px;
   background: var(--ink);
-  font: 500 19.2px/30.7px var(--satoshi);
+  font: 500 13px/20px var(--satoshi);
+  letter-spacing: 0.1px;
   text-transform: uppercase;
   color: #fff;
   text-decoration: none;
@@ -1433,6 +1454,8 @@ html:has(.about) body {
 }
 .ab-btn svg {
   flex: none;
+  width: 20px;
+  height: 13px;
 }
 .ab-foot {
   margin-top: 87px;
@@ -1440,9 +1463,13 @@ html:has(.about) body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  font-size: 17.3px;
-  line-height: 1.2;
-  letter-spacing: -0.69px;
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.56px;
+}
+.ab-quote {
+  font-size: 12.5px;
+  letter-spacing: -0.5px;
 }
 .ab-foot-left {
   display: flex;
@@ -1451,8 +1478,8 @@ html:has(.about) body {
 }
 .ab-socials {
   display: flex;
-  gap: 20px;
-  padding: 10px 0;
+  gap: 16px;
+  padding: 8px 0;
 }
 .ab-socials a {
   display: block;
@@ -1469,6 +1496,8 @@ html:has(.about) body {
 }
 .ab-socials svg {
   display: block;
+  width: 14px;
+  height: 14px;
 }
 .ab-mono {
   margin: 0;
@@ -1490,13 +1519,13 @@ html:has(.about) body {
 /* sur un écran moyen, tout se resserre un peu */
 @media (max-width: 1280px) {
   .ab-contact {
-    padding: 140px 48px 27px;
+    padding-top: 140px;
   }
   .ab-ctas {
-    margin-top: 56px;
+    margin-top: 48px;
   }
   .ab-foot {
-    margin-top: 72px;
+    margin-top: 64px;
   }
 }
 
@@ -1511,6 +1540,7 @@ html:has(.about) body {
     justify-content: flex-start;
   }
   .ab-name-bottom {
+    height: auto;
     justify-content: flex-start;
     padding: 16px 16px 40px;
     border-bottom: 1px solid var(--line);
@@ -1576,15 +1606,11 @@ html:has(.about) body {
   .ab-ctas {
     margin-top: 32px;
   }
-  .ab-btn {
-    font-size: 16px;
-    line-height: 26px;
-  }
+
   .ab-foot {
     margin-top: 56px;
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    font-size: 15px;
   }
 }
