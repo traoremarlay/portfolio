@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { workProjects } from "@/lib/work";
 
-const BASE_URL = "https://marlay.fr";
+const BASE_URL = "https://www.marlaytraore.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

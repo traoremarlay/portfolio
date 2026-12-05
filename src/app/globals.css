@@ -356,46 +356,6 @@ body {
   }
 }
 
-/* ══ Curseur : un rond en négatif, qui grossit à peine sur ce qui se clique ═══ */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-.cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 1000;
-  pointer-events: none;
-  opacity: 0;
-  /* un rond blanc en « différence » : noir sur le blanc de la page,
-     et ce qu'il survole s'inverse */
-  mix-blend-mode: difference;
-  transition: opacity 0.2s ease;
-}
-.cursor[data-on] {
-  opacity: 1;
-}
-.cursor span {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.15s ease;
-}
-.cursor[data-hover] span {
-  width: 24px;
-  height: 24px;
-}
-.cursor[data-down] span {
-  transform: translate(-50%, -50%) scale(0.85);
-}
-
 /* ══ Pages intérieures v2 : sidebar + contenu (maquette « Work Page ») ══ */
 .inner {
   display: flex;

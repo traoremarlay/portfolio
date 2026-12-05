@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.title,
     description: p.summary[0],
-    openGraph: { title: `${p.title} — Marlay`, description: p.summary[0], url: `https://marlay.fr/work/${p.slug}`, type: "article" },
+    openGraph: { title: `${p.title} — Marlay`, description: p.summary[0], url: `https://www.marlaytraore.com/work/${p.slug}`, type: "article" },
   };
 }
 

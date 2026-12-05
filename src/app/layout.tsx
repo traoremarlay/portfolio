@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://marlay.fr"),
+  metadataBase: new URL("https://www.marlaytraore.com"),
   title: {
     default: "Marlay — Brand & Web Designer",
     template: "%s — Marlay",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     title: "Marlay — Brand & Web Designer",
     description:
       "I help brands translate strategy into clear, impactful digital experiences.",
-    url: "https://marlay.fr",
+    url: "https://www.marlaytraore.com",
     siteName: "Marlay",
     locale: "en_US",
     type: "website",
@@ -63,10 +62,8 @@ export default function RootLayout({
       </head>
       <body className="bg-white overflow-x-hidden">
         <PageTransition>
-          <Navbar />
           {children}
         </PageTransition>
-        {/* curseur personnalisé (components/Cursor.tsx) mis de côté : curseur normal pour l'instant */}
       </body>
     </html>
   );

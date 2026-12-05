@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marlay.fr/sitemap.xml
+Sitemap: https://www.marlaytraore.com/sitemap.xml

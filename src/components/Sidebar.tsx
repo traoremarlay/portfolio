@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import HeatLogo from "./HeatLogo";
 import MobileMenu from "./MobileMenu";
-import HeatText, { IconSvg, type Icon } from "./HeatText";
+import HeatText, { type Icon } from "./HeatText";
 import { findWork, type WorkProject } from "@/lib/work";
 
 /* La sidebar des pages intérieures (maquettes Figma « Work Page » et

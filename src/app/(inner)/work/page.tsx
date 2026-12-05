@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "Works — Marlay",
     description:
       "A selection of branding, web and product design projects by Marlay.",
-    url: "https://marlay.fr/work",
+    url: "https://www.marlaytraore.com/work",
     type: "website",
   },
   twitter: {
