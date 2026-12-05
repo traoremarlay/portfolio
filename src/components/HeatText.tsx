@@ -113,6 +113,7 @@ export default function HeatText({
   icon,
   className,
 }: {
+  /* les liens externes (http…) s'ouvrent dans un nouvel onglet */
   href: string;
   children: string;
   size?: number;
@@ -152,7 +153,13 @@ export default function HeatText({
   }, [size, weight]);
 
   return (
-    <Link href={href} className={className ? `heat-text ${className}` : "heat-text"} data-heat-zone data-ready={box ? "" : undefined}>
+    <Link
+      href={href}
+      className={className ? `heat-text ${className}` : "heat-text"}
+      data-heat-zone
+      data-ready={box ? "" : undefined}
+      {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       <span ref={wrap} className="heat-text-box">
         {icon && <IconSvg icon={icon} />}
         <span ref={label} className="heat-text-label">

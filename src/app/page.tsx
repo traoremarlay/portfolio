@@ -9,7 +9,7 @@ const links = [
   { href: "/work", label: "Work" },
   { href: "/work", label: "Archive" },
   { href: "/about", label: "About" },
-  { href: "mailto:marlay@studioarct.com", label: "Contact" },
+  { href: "https://calendly.com/studioarct", label: "Contact" },
 ];
 
 /* le logo, un peu plus grand que dans la maquette (96 px) ; le nom
