@@ -602,10 +602,17 @@ html.no-overscroll body {
   }
 }
 
-/* petits écrans : la sidebar devient une barre en haut */
+/* le bouton hamburger et le menu plein écran n'existent que sur petit écran */
+.burger,
+.mmenu {
+  display: none;
+}
+
+/* ══ Petits écrans (≤ 900 px) : une barre en haut, logo + hamburger ══ */
 @media (max-width: 900px) {
   .inner {
     flex-direction: column;
+    overflow-x: clip;
   }
   .side {
     width: 100%;
@@ -620,49 +627,147 @@ html.no-overscroll body {
     position: static;
     flex-direction: row;
     align-items: center;
-    gap: 16px;
-    padding: 14px 16px;
-  }
-  .side-nav {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .work {
-    gap: 16px;
+    justify-content: space-between;
     padding: 16px;
+    min-height: 60px;
   }
-  .loop,
-  .loop-set {
-    gap: 16px;
+  /* le menu de la sidebar laisse la place au hamburger */
+  .side-nav {
+    display: none;
   }
   .side-logo {
     margin: -16px;
   }
-  /* au doigt, pas de survol : le nom reste visible */
+
+  .burger {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 60;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+  }
+  .burger span {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    border-radius: 1px;
+    /* en dur : la croix du menu vit hors de .inner, sans ses variables */
+    background: #252525;
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* ouvert : les deux traits se croisent */
+  .burger[data-open] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .burger[data-open] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+  .burger:focus-visible {
+    outline: 2px solid #252525;
+    outline-offset: -4px;
+  }
+
+  .mmenu[data-open] {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 16px 24px;
+    background: #fff;
+    font-family: "Satoshi", "Geist", ui-sans-serif, system-ui, sans-serif;
+    animation: mmenu-in 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  @keyframes mmenu-in {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  .mmenu-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    margin: 0 -16px 24px;
+    padding: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .mmenu-logo {
+    display: block;
+    line-height: 0;
+  }
+  .mmenu-close {
+    position: absolute;
+    display: grid;
+  }
+  .mmenu nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mmenu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font: 500 28px/1.1 "Satoshi", "Geist", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -1px;
+    color: #999;
+    text-decoration: none;
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.18s + var(--i, 0) * 0.06s);
+  }
+  .mmenu-link svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  .mmenu-link[aria-current="page"] {
+    background: #252525;
+    color: #f9fafb;
+  }
+  .mmenu-link:focus-visible {
+    outline: 2px solid #252525;
+    outline-offset: 2px;
+  }
+  .mmenu-foot {
+    font: 400 13px/1.2 "Space Mono", ui-monospace, monospace;
+    color: #999;
+  }
+
+  .work {
+    padding: 16px;
+  }
+  .loop,
+  .loop-set {
+    gap: 24px;
+  }
+  /* au doigt, pas de survol : le nom passe sous l'image, toujours visible */
   .work-name {
+    position: static;
+    margin-top: 8px;
+    padding: 0;
+    background: none;
     opacity: 1;
     transform: none;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
-@media (max-width: 600px) {
-  /* les liens qui ne sont pas la page courante gardent leur icône seule */
-  /* sur téléphone, le lien courant garde son texte, les autres leur icône seule */
-  .side-nav .side-link:not([aria-current="page"]) .heat-text-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .side-nav .side-link {
-    padding: 4px;
-  }
-  .side-nav .side-link[aria-current="page"] {
-    padding: 4px 8px;
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .mmenu[data-open],
+  .mmenu-link {
+    animation: none;
   }
 }
 
@@ -830,6 +935,9 @@ html.no-overscroll body {
     align-items: stretch;
     padding: 16px;
     gap: 24px;
+  }
+  .side[data-mode="project"] .side-logo {
+    margin: -16px -16px -16px -16px;
   }
   .side-proj,
   .side-facts {

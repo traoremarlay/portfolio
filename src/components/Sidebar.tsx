@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import HeatLogo from "./HeatLogo";
+import MobileMenu from "./MobileMenu";
 import HeatText, { IconSvg, type Icon } from "./HeatText";
 import { findWork, type WorkProject } from "@/lib/work";
 
@@ -151,6 +152,8 @@ export default function Sidebar() {
           </Link>
           {project && <ProjectSide key={project.slug} p={project} />}
         </div>
+        {/* sur téléphone : le bouton hamburger et son menu plein écran */}
+        <MobileMenu links={links} />
         {!project && (
         <nav className="side-nav rise-group" aria-label="Main" ref={nav}>
           {/* une seule bande noire, qui glisse jusqu'au lien de la page */}
