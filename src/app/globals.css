@@ -1028,3 +1028,563 @@ html.no-overscroll body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ══ About (maquette « About Page ») ═════════════════════════════════
+   Une grille de deux colonnes (616 / 945 sur 1561 dans la maquette),
+   séparées de filets ; « Get in touch » prend toute la largeur. */
+.about {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 616fr) minmax(0, 945fr);
+  overflow-x: clip;
+  color: var(--ink);
+}
+.about > * {
+  min-width: 0;
+}
+/* la page a une vraie fin : pas de rebond quand on arrive en bas */
+html:has(.about),
+html:has(.about) body {
+  overscroll-behavior-y: none;
+}
+
+/* ── le nom : posé en bas à droite de la 1re case, « Traore » sous le filet ── */
+.ab-left {
+  display: flex;
+  flex-direction: column;
+}
+.ab-name-top {
+  /* comme dans la maquette (754 px sur un écran de 1080) : le nom
+     entier reste visible à l'arrivée */
+  height: max(440px, calc(100svh - 326px));
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 15px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.ab-name {
+  width: 307px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.ab-name h1 {
+  margin: 0;
+  line-height: 0;
+}
+.ab-marlay,
+.ab-traore {
+  display: block;
+  width: 307px;
+  height: auto;
+}
+.ab-traore {
+  width: 293px;
+}
+.ab-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.64px;
+  color: var(--grey);
+}
+.ab-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+}
+.ab-year {
+  font-family: var(--grotesk);
+}
+.ab-name-bottom {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px 29px 0 0;
+}
+
+/* ── colonne droite ── */
+.ab-right {
+  display: flex;
+  flex-direction: column;
+}
+.ab-intro,
+.ab-info {
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ab-intro {
+  display: flex;
+  justify-content: center;
+  padding: 64px 40px;
+}
+.ab-intro-in {
+  width: 100%;
+  max-width: 759px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ab-photo {
+  width: min(691px, 100%);
+}
+.ab-lede {
+  margin: 0 0 16px;
+  font: 500 22px/1.2 var(--satoshi);
+  letter-spacing: -0.88px;
+  text-align: justify;
+  color: #000;
+}
+.ab-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 400 14px/21px var(--mono);
+  color: #000;
+}
+.ab-stats li {
+  display: contents;
+}
+@media (max-width: 1600px) {
+  .ab-stats {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+.ab-stat {
+  white-space: nowrap;
+}
+.ab-stat b {
+  font-weight: 400;
+  color: #f87edc;
+  margin-right: 1px;
+}
+.ab-stat-line {
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: #000;
+}
+
+/* le portrait : planche heat map sous un cadre de sélection fixe */
+.ph {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ph-marks {
+  position: absolute;
+  inset: 6%;
+  pointer-events: none;
+}
+.ph-marks i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--ink);
+}
+.ph-marks i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
+.ph-marks i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
+.ph-marks i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
+.ph-marks i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
+.ph-marks b {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--ink);
+}
+.ph-marks b:nth-of-type(1) { left: 0; }
+.ph-marks b:nth-of-type(2) { right: 0; }
+.ph-pic {
+  position: absolute;
+  inset: 18%;
+  will-change: transform;
+}
+.ph-pic canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ph-sel {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid var(--ink);
+  pointer-events: none;
+}
+.ph-sel u {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid var(--ink);
+  animation: ph-handle 2.4s ease-in-out infinite;
+}
+@keyframes ph-handle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.ph-sel u:nth-child(1) { left: -4px; top: -4px; }
+.ph-sel u:nth-child(2) { right: -4px; top: -4px; }
+.ph-sel u:nth-child(3) { left: -4px; bottom: -4px; }
+.ph-sel u:nth-child(4) { right: -4px; bottom: -4px; }
+.ph-sel s {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+}
+.ph-sel s::before,
+.ph-sel s::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+.ph-sel s::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.ph-sel s::after { top: 6px; left: 0; height: 1px; width: 13px; }
+
+/* ── équipes, expérience, prix ── */
+.ab-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 54px 40px 61px;
+}
+.ab-teams {
+  width: calc(100% + 80px);
+  margin: 0 -40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.ab-teams-label {
+  margin: 0;
+  font: 400 12px/14px "Geist", var(--satoshi);
+  color: #98a2b3;
+}
+/* le carrousel : deux copies de la rangée glissent sans fin ; les bords
+   s'effacent dans le blanc, comme le dégradé de la maquette */
+.ab-marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 20%, #000 80%, transparent 92%);
+  mask-image: linear-gradient(90deg, transparent 8%, #000 20%, #000 80%, transparent 92%);
+}
+.ab-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ab-marquee 40s linear infinite;
+}
+.ab-marquee:hover .ab-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ab-marquee {
+  to { transform: translateX(-50%); }
+}
+.ab-logos {
+  list-style: none;
+  margin: 0;
+  padding: 0 33px;
+  display: flex;
+  align-items: center;
+  gap: 66px;
+}
+.ab-logos li {
+  flex: none;
+  display: flex;
+  height: 25px;
+  align-items: center;
+}
+.ab-logos img {
+  display: block;
+}
+
+.ab-list {
+  width: 100%;
+  max-width: 758px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.ab-pill {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 31px;
+  background: var(--ink);
+  font: 400 10px/14px "Geist", var(--satoshi);
+  color: #fff;
+}
+.ab-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.ab-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ab-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ab-row-title {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font: 500 18px/28px var(--satoshi);
+  letter-spacing: -0.8px;
+}
+.ab-row-title i {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 10px;
+  background: #f87edc;
+}
+.ab-row-title span {
+  font: 400 14px/27px var(--mono);
+  letter-spacing: -0.54px;
+}
+.ab-line {
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background: var(--ink);
+}
+.ab-date {
+  flex: none;
+  font: 400 14px/21px var(--mono);
+  white-space: nowrap;
+}
+.ab-text {
+  margin: 0;
+  max-width: 512px;
+  font: 400 14px/1.2 var(--satoshi);
+}
+
+/* ── Get in touch ── */
+.ab-contact {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  padding: 199px 94px 27px;
+}
+.ab-contact h2 {
+  margin: 0;
+  line-height: 0;
+}
+.ab-git {
+  display: block;
+  width: 100%;
+  max-width: 1373px;
+  height: auto;
+}
+.ab-ctas {
+  margin-top: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6.4px 12.8px;
+  border-radius: 6.4px;
+  background: var(--ink);
+  font: 500 19.2px/30.7px var(--satoshi);
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ab-btn:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+.ab-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.ab-btn svg {
+  flex: none;
+}
+.ab-foot {
+  margin-top: 87px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 17.3px;
+  line-height: 1.2;
+  letter-spacing: -0.69px;
+}
+.ab-foot-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ab-socials {
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+}
+.ab-socials a {
+  display: block;
+  color: var(--ink);
+  border-radius: 2px;
+  transition: opacity 0.2s ease;
+}
+.ab-socials a:hover {
+  opacity: 0.6;
+}
+.ab-socials a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.ab-socials svg {
+  display: block;
+}
+.ab-mono {
+  margin: 0;
+  font-family: var(--mono);
+  color: var(--grey);
+}
+.ab-copy {
+  font-family: var(--satoshi);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-marquee-track,
+  .ph-sel u {
+    animation: none;
+  }
+}
+
+/* sur un écran moyen, tout se resserre un peu */
+@media (max-width: 1280px) {
+  .ab-contact {
+    padding: 140px 48px 27px;
+  }
+  .ab-ctas {
+    margin-top: 56px;
+  }
+  .ab-foot {
+    margin-top: 72px;
+  }
+}
+
+/* sous la sidebar repliée : une seule colonne */
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-name-top {
+    height: auto;
+    padding: 48px 16px 16px;
+    justify-content: flex-start;
+  }
+  .ab-name-bottom {
+    justify-content: flex-start;
+    padding: 16px 16px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ab-name,
+  .ab-marlay {
+    width: min(307px, 100%);
+  }
+  .ab-traore {
+    width: min(293px, 95%);
+  }
+  .ab-intro,
+  .ab-info {
+    border-left: 0;
+  }
+  .ab-intro {
+    padding: 32px 16px 40px;
+  }
+  .ab-info {
+    padding: 40px 16px 48px;
+    gap: 40px;
+  }
+  .ab-teams {
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+  }
+  .ab-logos {
+    gap: 44px;
+    padding: 0 22px;
+  }
+  .ab-lede {
+    font-size: 19px;
+    letter-spacing: -0.7px;
+    text-align: left;
+  }
+  .ab-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .ab-stat-line {
+    display: none;
+  }
+  .ab-row {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  .ab-row-title {
+    white-space: normal;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .ab-line {
+    display: none;
+  }
+  .ab-date {
+    flex-basis: 100%;
+    color: var(--grey);
+  }
+  .ab-contact {
+    padding: 64px 16px 24px;
+  }
+  .ab-ctas {
+    margin-top: 32px;
+  }
+  .ab-btn {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .ab-foot {
+    margin-top: 56px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 15px;
+  }
+}
