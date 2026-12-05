@@ -41,6 +41,11 @@ body {
 
 /* ══ Page d'accueil v2 (maquette Figma « Home Page ») ══════════ */
 /* les couleurs et polices de la DA v2, pour toutes les pages v2 */
+/* Safari iOS ne grossit plus le texte de lui-même */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 .home,
 .inner {
   --ink: #252525;
@@ -144,7 +149,10 @@ body {
 .home-bio {
   position: absolute;
   left: 15px;
-  top: 322px;
+  /* ancrée en bas : si le texte prend une ligne de plus (police plus
+     large, réglage de taille du téléphone), il monte dans le vide de la
+     carte au lieu de déborder sur le menu */
+  bottom: 11px;
   width: 384px;
   font: 500 22px/1.2 var(--satoshi);
   letter-spacing: -0.88px;
