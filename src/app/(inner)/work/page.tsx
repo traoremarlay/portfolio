@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import InfiniteScroll from "@/components/InfiniteScroll";
 import { workProjects } from "@/lib/work";
+import WorkMedia from "@/components/WorkMedia";
 
 export const metadata: Metadata = {
   title: "Works",
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
 };
 
 /* Page Work v2 — maquette Figma « Work Page ». La sidebar vit dans
-   work/layout.tsx. Les projets viennent de lib/work.ts (pour l'instant
-   des emplacements gris) ; chacun mène à sa page projet. */
+   work/layout.tsx. Les projets viennent de lib/work.ts ; chacun mène
+   à sa page projet. */
 export default function WorkPage() {
   return (
     <main className="work enter">
@@ -34,7 +35,7 @@ export default function WorkPage() {
         {workProjects.map((p, i) => (
           <Link key={p.slug} href={`/work/${p.slug}`} className="work-item">
             <div className="work-media">
-              <span className="work-ph">{String(i + 1).padStart(2, "0")}</span>
+              <WorkMedia {...p.cover} eager={i === 0} sizes="(max-width: 900px) 100vw, 76vw" alt="" />
             </div>
             <p className="work-name">{p.title}</p>
           </Link>

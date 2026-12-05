@@ -522,12 +522,23 @@ html.no-overscroll body {
 .work-media > * {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  background: #f6f6f6;
-  font: 400 14px/1 var(--mono);
-  color: #c4c4c4;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* les visuels (image ou vidéo) remplissent leur cadre */
+.work-media img,
+.work-media video,
+.proj-media img,
+.proj-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work-media picture,
+.proj-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .work-item:hover .work-media > * {
   transform: scale(1.025);
@@ -760,6 +771,10 @@ html.no-overscroll body {
   font: 700 16px/20px var(--satoshi);
   letter-spacing: -0.26px;
 }
+/* un peu d'air entre les paragraphes du texte du projet */
+.side-about p + p {
+  margin-top: 12px;
+}
 .side-facts {
   width: 522px;
   margin-top: auto;
@@ -858,12 +873,9 @@ html.no-overscroll body {
 }
 .proj-media {
   position: relative;
-  aspect-ratio: 1241 / 663;
-  display: grid;
-  place-items: center;
+  aspect-ratio: 2482 / 1326;
+  overflow: hidden;
   background: #f6f6f6;
-  font: 400 14px/1 var(--mono);
-  color: #c4c4c4;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -959,7 +971,7 @@ html.no-overscroll body {
   box-shadow: 0 0 0 3.5px #f4f4f4;
 }
 .arch-img {
-  aspect-ratio: 698 / 495;
+  aspect-ratio: 1451 / 1046;
   border-radius: 10.15px;
   overflow: hidden;
   display: grid;
@@ -968,7 +980,13 @@ html.no-overscroll body {
   font: 400 14px/1 var(--mono);
   color: #c4c4c4;
 }
-.arch-img > img,
+.arch-img img {
+  display: block;
+}
+.arch-img picture {
+  display: contents;
+}
+.arch-img img,
 .arch-img > video {
   width: 100%;
   height: 100%;

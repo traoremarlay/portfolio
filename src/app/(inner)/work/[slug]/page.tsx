@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findWork, workProjects } from "@/lib/work";
 import InfiniteScroll from "@/components/InfiniteScroll";
+import WorkMedia from "@/components/WorkMedia";
 
 /* Page projet v2 — maquette Figma « Project Page ».
    La sidebar (infos du projet) vit dans work/layout.tsx, pour pouvoir
@@ -31,9 +32,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <main className="proj enter">
       <h1 className="sr-only">{p.title}</h1>
       <InfiniteScroll desktopOnly>
-        {Array.from({ length: p.media }, (_, i) => (
-          <div key={i} className="proj-media">
-            <span>{String(i + 1).padStart(2, "0")}</span>
+        {p.media.map((m, i) => (
+          <div key={m.src} className="proj-media">
+            <WorkMedia {...m} eager={i === 0} sizes="(max-width: 900px) 100vw, 65vw" alt={`${p.title} — ${i + 1}`} />
           </div>
         ))}
       </InfiniteScroll>
