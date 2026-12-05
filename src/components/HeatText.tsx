@@ -112,6 +112,7 @@ export default function HeatText({
   color = "#656665",
   icon,
   className,
+  current = false,
 }: {
   /* les liens externes (http…) s'ouvrent dans un nouvel onglet */
   href: string;
@@ -123,6 +124,8 @@ export default function HeatText({
   /* une icône devant le texte, qui chauffe avec lui */
   icon?: Icon;
   className?: string;
+  /* le lien de la page où l'on est */
+  current?: boolean;
 }) {
   const wrap = useRef<HTMLSpanElement>(null);
   const label = useRef<HTMLSpanElement>(null);
@@ -158,6 +161,7 @@ export default function HeatText({
       className={className ? `heat-text ${className}` : "heat-text"}
       data-heat-zone
       data-ready={box ? "" : undefined}
+      aria-current={current ? "page" : undefined}
       {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <span ref={wrap} className="heat-text-box">

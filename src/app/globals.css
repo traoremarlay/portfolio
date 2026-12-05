@@ -457,17 +457,34 @@ html.has-cursor * {
   flex-direction: column;
   align-items: flex-start;
 }
+/* toutes les lignes font la hauteur de la bande (28 px) : quand elle
+   change de lien, rien ne se décale ; 28 + 8 = l'écart de la maquette */
 .side-nav {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
+}
+.side-band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.side-band[data-live] {
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), width 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease;
 }
 .side-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
   width: max-content;
-  padding-left: 8px;
+  padding: 4px 8px;
   font: 400 14px/20px var(--satoshi);
   letter-spacing: -0.26px;
   color: var(--grey);
@@ -488,15 +505,26 @@ html.no-overscroll body {
   flex-direction: column;
   gap: 64px;
 }
-/* la page où l'on est : la bande noire */
-.side-here {
-  width: 100%;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: var(--ink);
+/* La page où l'on est : en blanc, sur la bande qui glisse dessous.
+   Le texte et l'icône sont dessinés par le canvas de la heat map (en
+   gris) : un filtre les blanchit. Au clic, le lien choisi blanchit
+   déjà pendant que la bande arrive, l'ancien regrisonne pendant
+   qu'elle part — sans rien remplacer, donc sans clignotement. */
+.side-link .heat-text-canvas {
+  transition: filter 0.4s ease;
+}
+.side-link[aria-current="page"] .heat-text-canvas,
+.side-link[data-target] .heat-text-canvas {
+  filter: brightness(0) invert(1);
+}
+.side-nav[data-moving] .side-link[aria-current="page"]:not([data-target]) .heat-text-canvas {
+  filter: none;
+}
+/* avant que le canvas soit prêt, le vrai texte */
+.side-link[aria-current="page"] {
   color: #f9fafb;
 }
-.side-here:focus-visible {
+.side-link[aria-current="page"]:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -588,9 +616,7 @@ html.no-overscroll body {
     align-items: center;
     gap: 12px;
   }
-  .side-here {
-    width: auto;
-  }
+
   .work {
     gap: 16px;
     padding: 16px;
@@ -611,13 +637,8 @@ html.no-overscroll body {
 }
 @media (max-width: 600px) {
   /* les liens qui ne sont pas la page courante gardent leur icône seule */
-  .side-nav .heat-text-canvas {
-    display: none;
-  }
-  .side-nav .heat-text[data-ready] .heat-text-box {
-    color: var(--grey);
-  }
-  .side-nav .heat-text-label {
+  /* sur téléphone, le lien courant garde son texte, les autres leur icône seule */
+  .side-nav .side-link:not([aria-current="page"]) .heat-text-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -628,7 +649,7 @@ html.no-overscroll body {
   .side-nav .side-link {
     padding: 4px;
   }
-  .side-nav .side-here {
+  .side-nav .side-link[aria-current="page"] {
     padding: 4px 8px;
   }
 }
@@ -694,13 +715,14 @@ html.no-overscroll body {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(0.28s + var(--i, 0) * 0.08s);
 }
-.rise-group > * {
+/* (la bande noire, 1er enfant du menu, a sa propre position : pas d'animation) */
+.rise-group > :not(.side-band) {
   animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.rise-group > :nth-child(1) { animation-delay: 0.25s; }
-.rise-group > :nth-child(2) { animation-delay: 0.31s; }
-.rise-group > :nth-child(3) { animation-delay: 0.37s; }
-.rise-group > :nth-child(4) { animation-delay: 0.43s; }
+.rise-group > :nth-child(2) { animation-delay: 0.25s; }
+.rise-group > :nth-child(3) { animation-delay: 0.31s; }
+.rise-group > :nth-child(4) { animation-delay: 0.37s; }
+.rise-group > :nth-child(5) { animation-delay: 0.43s; }
 @keyframes rise {
   from {
     opacity: 0;
@@ -713,18 +735,42 @@ html.no-overscroll body {
     transform: none;
   }
 }
-/* le contenu de droite arrive en fondu flou, pendant que la sidebar bouge */
-.enter {
-  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+/* Le contenu de droite. À l'arrivée, les cartes montent du bas en
+   sortant du flou, l'une après l'autre (même rang dans chaque copie
+   de la boucle, donc même délai). Au départ (.leaving, posée par
+   PageLeave avant la navigation), elles remontent un peu et
+   s'estompent dans un flou, toutes ensemble. */
+.enter .loop-set > * {
+  animation: card-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.1s + var(--n, 0) * 0.07s);
 }
-@keyframes enter {
+.enter .loop-set > :nth-child(2) { --n: 1; }
+.enter .loop-set > :nth-child(3) { --n: 2; }
+.enter .loop-set > :nth-child(4) { --n: 3; }
+.enter .loop-set > :nth-child(5) { --n: 4; }
+.enter .loop-set > :nth-child(6) { --n: 5; }
+.enter .loop-set > :nth-child(7) { --n: 6; }
+.enter .loop-set > :nth-child(n + 8) { --n: 7; }
+@keyframes card-in {
   from {
     opacity: 0;
-    filter: blur(12px);
+    transform: translateY(48px) scale(0.985);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
+    transform: none;
     filter: blur(0);
+  }
+}
+.leaving .loop-set > * {
+  animation: card-out 0.32s cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+}
+@keyframes card-out {
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.99);
+    filter: blur(8px);
   }
 }
 
@@ -748,9 +794,14 @@ html.no-overscroll body {
     transition: none;
   }
   .rise,
-  .rise-group > *,
-  .enter {
+  .rise-group > :not(.side-band),
+  .enter .loop-set > *,
+  .leaving .loop-set > * {
     animation: none;
+  }
+  .side-band[data-live],
+  .side-link .heat-text-canvas {
+    transition: none;
   }
 }
 

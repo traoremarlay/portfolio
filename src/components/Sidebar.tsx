@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import HeatLogo from "./HeatLogo";
 import HeatText, { IconSvg, type Icon } from "./HeatText";
@@ -91,6 +92,51 @@ function ProjectSide({ p }: { p: WorkProject }) {
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const nav = useRef<HTMLElement>(null);
+  const band = useRef<HTMLSpanElement>(null);
+
+  /* La bande noire se pose sur le lien de la page courante. Elle n'est
+     pas redessinée à chaque page : elle glisse de l'ancien lien au
+     nouveau (transition CSS sur sa position et sa taille). */
+  useLayoutEffect(() => {
+    const n = nav.current, b = band.current;
+    if (!n || !b) return;
+    delete n.dataset.moving;
+    n.querySelectorAll("[data-target]").forEach((x) => delete (x as HTMLElement).dataset.target);
+    const place = (to?: HTMLElement) => {
+      const here = to ?? n.querySelector<HTMLElement>("[aria-current=page]");
+      if (!here) { b.style.opacity = "0"; return; }
+      const wide = matchMedia("(min-width: 901px)").matches;
+      b.style.opacity = "1";
+      b.style.width = `${wide ? n.clientWidth : here.offsetWidth}px`;
+      b.style.height = `${here.offsetHeight}px`;
+      b.style.transform = `translate(${wide ? 0 : here.offsetLeft}px, ${here.offsetTop}px)`;
+    };
+    place();
+    /* première pose sans glisser, ensuite ça glisse */
+    requestAnimationFrame(() => b.setAttribute("data-live", ""));
+    const ro = new ResizeObserver(() => place());
+    ro.observe(n);
+    /* au clic, la bande part tout de suite vers le lien choisi, sans
+       attendre que la page ait changé */
+    const click = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>("a.side-link");
+      if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (a.getAttribute("aria-current") === "page") return;
+      /* l'ancien lien repasse en gris pendant que la bande le quitte,
+         le nouveau passe en blanc pendant qu'elle arrive */
+      n.querySelectorAll("[data-target]").forEach((x) => delete (x as HTMLElement).dataset.target);
+      n.dataset.moving = "";
+      a.dataset.target = "";
+      place(a);
+    };
+    n.addEventListener("click", click);
+    return () => {
+      ro.disconnect();
+      n.removeEventListener("click", click);
+    };
+  }, [pathname]);
+
   /* /work/<slug> : la page d'un projet */
   const slug = pathname.match(/^\/work\/([^/]+)/)?.[1];
   const project = slug ? findWork(slug) : undefined;
@@ -104,29 +150,24 @@ export default function Sidebar() {
           {project && <ProjectSide key={project.slug} p={project} />}
         </div>
         {!project && (
-        <nav className="side-nav rise-group" aria-label="Main">
-          {links.map((l) => {
-            const here = pathname.startsWith(l.match ?? l.href);
-            return here ? (
-              <Link key={l.label} href={l.href} className="side-link side-here" aria-current="page">
-                <IconSvg icon={l.icon} />
-                <span>{l.label}</span>
-              </Link>
-            ) : (
-              <HeatText
-                key={l.label}
-                href={l.href}
-                className="side-link"
-                icon={l.icon}
-                size={14}
-                weight={400}
-                tracking={-0.26}
-                color="#999999"
-              >
-                {l.label}
-              </HeatText>
-            );
-          })}
+        <nav className="side-nav rise-group" aria-label="Main" ref={nav}>
+          {/* une seule bande noire, qui glisse jusqu'au lien de la page */}
+          <span className="side-band" ref={band} aria-hidden="true" />
+          {links.map((l) => (
+            <HeatText
+              key={l.label}
+              href={l.href}
+              className="side-link"
+              current={pathname.startsWith(l.match ?? l.href)}
+              icon={l.icon}
+              size={14}
+              weight={400}
+              tracking={-0.26}
+              color="#999999"
+            >
+              {l.label}
+            </HeatText>
+          ))}
         </nav>
         )}
       </div>

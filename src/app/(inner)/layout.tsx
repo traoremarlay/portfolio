@@ -1,4 +1,5 @@
 import Sidebar from "@/components/Sidebar";
+import PageLeave from "@/components/PageLeave";
 
 /* Le cadre commun aux pages intérieures (Work, projets, Archive…).
    La sidebar vit ici, et pas dans chaque page : elle reste en place
@@ -8,6 +9,7 @@ import Sidebar from "@/components/Sidebar";
 export default function WorkLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="inner">
+      <PageLeave />
       <Sidebar />
       {children}
     </div>
