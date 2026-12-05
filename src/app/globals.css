@@ -798,3 +798,59 @@ html.no-overscroll body {
   color: inherit;
   text-decoration: none;
 }
+
+/* ══ Archive (maquette « Archive Page ») : une galerie en deux colonnes ══ */
+.arch {
+  flex: 1;
+  min-width: 0;
+  padding: 42px 47px;
+}
+/* chaque copie de la liste est une grille ; l'écart entre deux copies
+   (celui de .loop) vaut l'écart entre deux rangées */
+.arch-grid,
+.arch-grid > .loop-set {
+  gap: 32px;
+}
+.arch-grid > .loop-set {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 31px;
+}
+/* le cadre : fond très clair, liseré gris à l'extérieur, l'image en retrait */
+.arch-card {
+  margin: 0;
+  padding: 10.15px;
+  border-radius: 7px;
+  background: #f9fafb;
+  box-shadow: 0 0 0 3.5px #f4f4f4;
+}
+.arch-img {
+  aspect-ratio: 698 / 495;
+  border-radius: 10.15px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #ececec;
+  font: 400 14px/1 var(--mono);
+  color: #c4c4c4;
+}
+.arch-img > img,
+.arch-img > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .arch {
+    padding: 16px;
+  }
+  .arch-grid,
+  .arch-grid > .loop-set {
+    gap: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .arch-grid > .loop-set {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

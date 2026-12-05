@@ -7,7 +7,7 @@ import CopyEmail from "@/components/CopyEmail";
 
 const links = [
   { href: "/work", label: "Work" },
-  { href: "/work", label: "Archive" },
+  { href: "/archive", label: "Archive" },
   { href: "/about", label: "About" },
   { href: "https://calendly.com/studioarct", label: "Contact" },
 ];

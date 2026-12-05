@@ -17,7 +17,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   /* les pages v2 (accueil, Work) ont leur propre navigation */
-  if (pathname === "/" || pathname.startsWith("/work")) return null;
+  if (pathname === "/" || pathname.startsWith("/work") || pathname.startsWith("/archive")) return null;
 
   return (
     <>

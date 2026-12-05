@@ -43,7 +43,7 @@ const icons: Record<string, Icon> = {
 
 const links = [
   { href: "/work", label: "Work", icon: icons.work },
-  { href: "/work", label: "Archive", icon: icons.archive, match: "/archive" },
+  { href: "/archive", label: "Archive", icon: icons.archive },
   { href: "/about", label: "About me", icon: icons.about },
   { href: "https://calendly.com/studioarct", label: "Contact", icon: icons.contact, match: "/contact" },
 ];
