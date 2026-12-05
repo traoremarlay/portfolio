@@ -1040,8 +1040,32 @@ html.no-overscroll body {
   overflow-x: clip;
   color: var(--ink);
 }
-.about > * {
+.about > *,
+.ab-left > *,
+.ab-right > * {
   min-width: 0;
+}
+/* Sur grand écran, les deux colonnes partagent les mêmes rangées : le
+   filet sous « Traore » tombe sur celui sous la présentation, et la
+   présentation couvre les deux cases du nom. */
+@media (min-width: 901px) {
+  .about {
+    /* la 1re rangée a une hauteur fixe : ce que la présentation a de
+       plus revient tout à la case de « Traore » */
+    grid-template-rows: max(440px, calc(100svh - 326px)) auto auto auto;
+  }
+  .about .ab-left,
+  .about .ab-right {
+    display: contents;
+  }
+  .about .ab-name-top {
+    height: auto;
+  }
+  .ab-name-top { grid-column: 1; grid-row: 1; }
+  .ab-name-bottom { grid-column: 1; grid-row: 2; }
+  .ab-intro { grid-column: 2; grid-row: 1 / span 2; }
+  .ab-info { grid-column: 2; grid-row: 3; }
+  .ab-contact { grid-row: 4; }
 }
 /* la page a une vraie fin : pas de rebond quand on arrive en bas */
 html:has(.about),
@@ -1102,7 +1126,7 @@ html:has(.about) body {
   font-family: var(--grotesk);
 }
 .ab-name-bottom {
-  height: 326px;
+  min-height: 118px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: flex-start;
@@ -1336,12 +1360,30 @@ html:has(.about) body {
   gap: 20px;
 }
 .ab-pill {
+  position: relative;
   margin: 0;
-  padding: 4px 8px;
+  padding: 5px 10px;
   border-radius: 31px;
   background: var(--ink);
-  font: 400 10px/14px "Geist", var(--satoshi);
+  font: 400 12px/14px "Geist", var(--satoshi);
   color: #fff;
+}
+/* une fois le canvas prêt, c'est lui qui dessine la pilule */
+.ab-pill[data-ready] {
+  background: transparent;
+}
+.ab-pill[data-ready] > span {
+  color: transparent;
+}
+.ab-git-title {
+  margin: 0;
+  line-height: 0;
+}
+.ab-git-box {
+  position: relative;
+}
+.ab-git-title[data-ready] .ab-git {
+  visibility: hidden;
 }
 .ab-list ul {
   list-style: none;
@@ -1412,10 +1454,6 @@ html:has(.about) body {
   padding: 199px var(--ab-edge) 27px;
   border-top: 1px solid var(--line);
   margin-top: -1px;
-}
-.ab-contact h2 {
-  margin: 0;
-  line-height: 0;
 }
 .ab-git {
   display: block;

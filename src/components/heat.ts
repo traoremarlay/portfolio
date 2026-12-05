@@ -94,6 +94,9 @@ export type HeatOptions = {
   ready?: Promise<unknown>;
   /* l'élément qui déclenche la chaleur ; par défaut [data-heat-zone] le plus proche */
   zone?: () => HTMLElement | null;
+  /* plafond de densité de pixels : les grandes formes (le titre de la
+     page About) restent fluides en le baissant */
+  maxRatio?: number;
 };
 
 const hexRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -121,7 +124,7 @@ export function useHeat(ref: RefObject<HTMLCanvasElement | null>, o: HeatOptions
     const spread = 0.5 + area / 100;
 
     const build = () => {
-      const r = Math.min(2, window.devicePixelRatio || 1);
+      const r = Math.min(o.maxRatio ?? 2, window.devicePixelRatio || 1);
       s.ratio = r;
       const w = Math.round((width + pad * 2) * r);
       const h = Math.round((height + pad * 2) * r);

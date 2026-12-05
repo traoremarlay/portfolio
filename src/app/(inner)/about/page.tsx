@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PhotoHeat from "@/components/PhotoHeat";
 import CopyEmail from "@/components/CopyEmail";
+import { HeatTag, HeatTitle } from "@/components/AboutHeat";
 
 const DESCRIPTION =
   "A creative designer with 7+ years of experience crafting modern brands that help businesses stand out.";
@@ -75,7 +76,7 @@ type Entry = (typeof EXPERIENCE)[number];
 function Entries({ label, items }: { label: string; items: Entry[] }) {
   return (
     <section className="ab-list" aria-label={label}>
-      <h2 className="ab-pill">{label}</h2>
+      <HeatTag>{label}</HeatTag>
       <ul>
         {items.map((e) => (
           <li key={e.title}>
@@ -180,10 +181,7 @@ export default function AboutPage() {
 
       {/* ── Get in touch, sur toute la largeur ──────────────── */}
       <section className="ab-contact" aria-labelledby="ab-contact-title">
-        <h2 id="ab-contact-title">
-          <span className="sr-only">Get in touch</span>
-          <img className="ab-git" src="/about/get-in-touch.svg" alt="" width={1373} height={207} />
-        </h2>
+        <HeatTitle label="Get in touch" />
         <div className="ab-ctas">
           <a className="ab-btn" href="https://calendly.com/studioarct" target="_blank" rel="noopener noreferrer">
             Book a discovery call
