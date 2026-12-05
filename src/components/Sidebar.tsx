@@ -108,7 +108,9 @@ export default function Sidebar() {
       if (!here) { b.style.opacity = "0"; return; }
       const wide = matchMedia("(min-width: 901px)").matches;
       b.style.opacity = "1";
-      b.style.width = `${wide ? n.clientWidth : here.offsetWidth}px`;
+      /* sur grand écran, la bande prend toute la largeur du menu par le CSS
+         (width: 100%) : elle suit la sidebar quand celle-ci se resserre */
+      b.style.width = wide ? "" : `${here.offsetWidth}px`;
       b.style.height = `${here.offsetHeight}px`;
       b.style.transform = `translate(${wide ? 0 : here.offsetLeft}px, ${here.offsetTop}px)`;
     };

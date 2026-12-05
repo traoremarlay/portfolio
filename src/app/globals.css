@@ -469,10 +469,22 @@ html.has-cursor * {
   position: absolute;
   left: 0;
   top: 0;
+  width: 100%;
   border-radius: 4px;
   background: var(--ink);
   opacity: 0;
   pointer-events: none;
+  /* quand le menu apparaît (arrivée sur le site, retour d'un projet),
+     la bande se dévoile de gauche à droite, en même temps que le 1er lien */
+  animation: band-in 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+@keyframes band-in {
+  from {
+    clip-path: inset(0 100% 0 0 round 4px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 4px);
+  }
 }
 .side-band[data-live] {
   transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), width 0.6s cubic-bezier(0.65, 0, 0.35, 1),
@@ -802,6 +814,9 @@ html.no-overscroll body {
   .side-band[data-live],
   .side-link .heat-text-canvas {
     transition: none;
+  }
+  .side-band {
+    animation: none;
   }
 }
 
